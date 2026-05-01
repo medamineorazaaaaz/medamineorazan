@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>med amine and razan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Signature -->
+  <div class="signature">med amine and razan</div>
+
+  <!-- Bear Stage -->
+  <div class="bear-stage">
+
+    <!-- Speech Bubble -->
+    <div class="speech-bubble" id="bubble">sure?</div>
+
+    <!-- ====== PROFESSIONAL TEDDY BEAR SVG ====== -->
+    <svg class="bear-svg idle" id="bearSvg"
+         viewBox="0 0 190 215"
+         xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Fur texture gradient for body -->
+        <radialGradient id="bodyGrad" cx="45%" cy="35%" r="60%">
+          <stop offset="0%" stop-color="#e8c99a"/>
+          <stop offset="55%" stop-color="#d4a574"/>
+          <stop offset="100%" stop-color="#b8865a"/>
+        </radialGradient>
+        <radialGradient id="headGrad" cx="40%" cy="30%" r="60%">
+          <stop offset="0%" stop-color="#edd5a8"/>
+          <stop offset="55%" stop-color="#d4a574"/>
+          <stop offset="100%" stop-color="#b8865a"/>
+        </radialGradient>
+        <radialGradient id="bellyGrad" cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#f5e6d0"/>
+          <stop offset="100%" stop-color="#e8c99a"/>
+        </radialGradient>
+        <radialGradient id="earInnerGrad" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#f0c4b0"/>
+          <stop offset="100%" stop-color="#e8a07a"/>
+        </radialGradient>
+        <radialGradient id="muzzleGrad" cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#f5e6d0"/>
+          <stop offset="100%" stop-color="#e8c99a"/>
+        </radialGradient>
+        <!-- Fur stroke filter -->
+        <filter id="furFilter" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <!-- Soft shadow -->
+        <filter id="softShadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#8b5e3c" flood-opacity="0.18"/>
+        </filter>
+      </defs>
+
+      <!-- ========== BODY ========== -->
+      <!-- Main body -->
+      <ellipse cx="95" cy="155" rx="52" ry="56" fill="url(#bodyGrad)" filter="url(#softShadow)"/>
+      <!-- Fur detail lines on body -->
+      <path d="M68 120 Q72 114 70 108" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.5"/>
+      <path d="M122 120 Q118 114 120 108" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.5"/>
+      <path d="M80 180 Q82 186 80 190" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+      <path d="M110 180 Q108 186 110 190" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+      <!-- Belly -->
+      <ellipse cx="95" cy="158" rx="28" ry="32" fill="url(#bellyGrad)" opacity="0.95"/>
+
+      <!-- ========== ARMS ========== -->
+      <!-- Left arm -->
+      <ellipse cx="44" cy="148" rx="17" ry="28" fill="url(#bodyGrad)" transform="rotate(-16 44 148)"/>
+      <ellipse cx="34" cy="169" rx="13" ry="11" fill="url(#bellyGrad)" transform="rotate(-10 34 169)"/>
+      <!-- Left paw seam lines -->
+      <path d="M28 171 Q34 167 40 170" fill="none" stroke="#b8865a" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+      <path d="M31 175 Q37 171 42 174" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Right arm -->
+      <ellipse cx="146" cy="148" rx="17" ry="28" fill="url(#bodyGrad)" transform="rotate(16 146 148)"/>
+      <ellipse cx="156" cy="169" rx="13" ry="11" fill="url(#bellyGrad)" transform="rotate(10 156 169)"/>
+      <!-- Right paw seam lines -->
+      <path d="M150 171 Q156 167 162 170" fill="none" stroke="#b8865a" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+      <path d="M148 175 Q153 171 159 174" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- ========== LEGS ========== -->
+      <!-- Left leg -->
+      <ellipse cx="72" cy="198" rx="20" ry="14" fill="url(#bodyGrad)"/>
+      <ellipse cx="68" cy="207" rx="18" ry="10" fill="url(#bellyGrad)"/>
+      <!-- Left foot seam -->
+      <path d="M56 208 Q68 204 80 207" fill="none" stroke="#b8865a" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- Right leg -->
+      <ellipse cx="118" cy="198" rx="20" ry="14" fill="url(#bodyGrad)"/>
+      <ellipse cx="122" cy="207" rx="18" ry="10" fill="url(#bellyGrad)"/>
+      <!-- Right foot seam -->
+      <path d="M110 208 Q122 204 134 207" fill="none" stroke="#b8865a" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- ========== HEAD ========== -->
+      <circle cx="95" cy="80" r="50" fill="url(#headGrad)" filter="url(#softShadow)"/>
+
+      <!-- Fur detail on head -->
+      <path d="M55 68 Q58 63 56 58" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+      <path d="M135 68 Q132 63 134 58" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+      <path d="M80 36 Q83 31 81 26" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.35"/>
+      <path d="M110 36 Q107 31 109 26" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- ========== EARS ========== -->
+      <!-- Left ear outer -->
+      <circle cx="53" cy="42" r="18" fill="url(#headGrad)"/>
+      <!-- Left ear fur detail -->
+      <path d="M40 38 Q44 33 42 28" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+      <path d="M44 45 Q48 40 46 35" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.35"/>
+      <!-- Left ear inner -->
+      <ellipse cx="53" cy="42" rx="10" ry="11" fill="url(#earInnerGrad)" opacity="0.85"/>
+      <!-- Left ear curve detail -->
+      <path d="M46 36 Q53 32 60 36 Q58 43 53 46 Q48 43 46 36Z" fill="#f0c4b0" opacity="0.4"/>
+
+      <!-- Right ear outer -->
+      <circle cx="137" cy="42" r="18" fill="url(#headGrad)"/>
+      <!-- Right ear fur detail -->
+      <path d="M148 38 Q144 33 146 28" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/>
+      <path d="M144 45 Q140 40 142 35" fill="none" stroke="#b8865a" stroke-width="0.7" stroke-linecap="round" opacity="0.35"/>
+      <!-- Right ear inner -->
+      <ellipse cx="137" cy="42" rx="10" ry="11" fill="url(#earInnerGrad)" opacity="0.85"/>
+      <!-- Right ear curve detail -->
+      <path d="M130 36 Q137 32 144 36 Q142 43 137 46 Q132 43 130 36Z" fill="#f0c4b0" opacity="0.4"/>
+
+      <!-- ========== FACE ========== -->
+      <!-- Muzzle area -->
+      <ellipse cx="95" cy="92" rx="24" ry="20" fill="url(#muzzleGrad)"/>
+      <!-- Muzzle top shading -->
+      <ellipse cx="95" cy="86" rx="14" ry="8" fill="#f5e6d0" opacity="0.6"/>
+
+      <!-- Eyes -->
+      <!-- Left eye -->
+      <circle cx="76" cy="76" r="7" fill="#3a1f0d"/>
+      <circle cx="76" cy="76" r="5.5" fill="#4a2a12"/>
+      <circle cx="76" cy="76" r="4" fill="#1a0a04"/>
+      <!-- Eye shine -->
+      <circle cx="78" cy="73" r="2" fill="white" opacity="0.9"/>
+      <circle cx="73" cy="77" r="1" fill="white" opacity="0.5"/>
+
+      <!-- Right eye -->
+      <circle cx="114" cy="76" r="7" fill="#3a1f0d"/>
+      <circle cx="114" cy="76" r="5.5" fill="#4a2a12"/>
+      <circle cx="114" cy="76" r="4" fill="#1a0a04"/>
+      <!-- Eye shine -->
+      <circle cx="116" cy="73" r="2" fill="white" opacity="0.9"/>
+      <circle cx="111" cy="77" r="1" fill="white" opacity="0.5"/>
+
+      <!-- Angry brows (hidden by default) -->
+      <path id="browL" d="M60 67 Q68 64 74 67" fill="none" stroke="#5a3010" stroke-width="2.5" stroke-linecap="round" display="none"/>
+      <path id="browR" d="M86 67 Q92 64 100 67" fill="none" stroke="#5a3010" stroke-width="2.5" stroke-linecap="round" display="none"/>
+
+      <!-- Nose -->
+      <ellipse cx="95" cy="90" rx="7" ry="5" fill="#5a2d10"/>
+      <!-- Nose highlight -->
+      <ellipse cx="93" cy="88" rx="2.5" ry="1.5" fill="#8a5030" opacity="0.6"/>
+
+      <!-- Mouth -->
+      <path id="bearMouth" d="M71 95 Q80 104 89 95" fill="none" stroke="#5a2d10" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Center mouth line -->
+      <line x1="80" y1="95" x2="80" y2="99" stroke="#5a2d10" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Blush cheeks -->
+      <ellipse id="blushL" cx="64" cy="86" rx="9" ry="5.5" fill="#f4a0b8" opacity="0.45"/>
+      <ellipse id="blushR" cx="126" cy="86" rx="9" ry="5.5" fill="#f4a0b8" opacity="0.45"/>
+
+      <!-- ========== PINK BOW ========== -->
+      <!-- Bow left wing -->
+      <path d="M78 113 Q68 107 65 113 Q68 120 78 116 Z" fill="#f9b8cc"/>
+      <path d="M78 113 Q70 109 66 114 Q69 119 78 116 Z" fill="#f4a7b9"/>
+      <!-- Bow right wing -->
+      <path d="M102 113 Q112 107 115 113 Q112 120 102 116 Z" fill="#f9b8cc"/>
+      <path d="M102 113 Q110 109 114 114 Q111 119 102 116 Z" fill="#f4a7b9"/>
+      <!-- Bow center knot -->
+      <ellipse cx="90" cy="114.5" rx="12" ry="7" fill="#e8799a"/>
+      <ellipse cx="90" cy="114.5" rx="7" ry="4.5" fill="#f4a7b9"/>
+      <!-- Bow highlight -->
+      <ellipse cx="87" cy="113" rx="3" ry="1.8" fill="white" opacity="0.35"/>
+      <!-- Bow folds -->
+      <path d="M72 112 Q74 116 72 119" fill="none" stroke="#e8799a" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+      <path d="M108 112 Q106 116 108 119" fill="none" stroke="#e8799a" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+
+    </svg>
+    <!-- ====== END BEAR SVG ====== -->
+
+  </div>
+  <!-- end bear-stage -->
+
+  <!-- Question -->
+  <p class="question-text">Wach katbghini? 🌸</p>
+
+  <!-- Buttons -->
+  <div class="buttons-row">
+    <button class="btn-ah" id="btnAh" onclick="handleAh()">
+      ah 💕
+    </button>
+    <button class="btn-la" id="btnLa" onclick="handleLa()">
+      la
+    </button>
+  </div>
+
+</div><!-- #app -->
+
+
+<!-- ========== HAPPY OVERLAY ========== -->
+<div id="happy-overlay">
+
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <div class="sig-overlay">✦ med amine and razan ✦</div>
+
+  <!-- Two bears hugging SVG -->
+  <svg class="hug-bears" viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="b1Grad" cx="40%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="#edd5a8"/>
+        <stop offset="60%" stop-color="#d4a574"/>
+        <stop offset="100%" stop-color="#b8865a"/>
+      </radialGradient>
+      <radialGradient id="b2Grad" cx="40%" cy="30%" r="60%">
+        <stop offset="0%" stop-color="#e8d0ee"/>
+        <stop offset="60%" stop-color="#c89cd8"/>
+        <stop offset="100%" stop-color="#a870c0"/>
+      </radialGradient>
+      <radialGradient id="belly1" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#f5e6d0"/>
+        <stop offset="100%" stop-color="#e8c99a"/>
+      </radialGradient>
+      <radialGradient id="belly2" cx="50%" cy="40%" r="55%">
+        <stop offset="0%" stop-color="#f5eafa"/>
+        <stop offset="100%" stop-color="#ddc0ee"/>
+      </radialGradient>
+    </defs>
+
+    <!-- ===== BEAR 1 (LEFT - TAN) ===== -->
+    <!-- Body -->
+    <ellipse cx="85" cy="162" rx="44" ry="50" fill="url(#b1Grad)"/>
+    <ellipse cx="85" cy="168" rx="25" ry="28" fill="url(#belly1)" opacity="0.95"/>
+    <!-- Left arm (hugging) -->
+    <path d="M125 140 Q152 128 165 148" fill="none" stroke="#d4a574" stroke-width="24" stroke-linecap="round"/>
+    <!-- Legs -->
+    <ellipse cx="68" cy="202" rx="17" ry="12" fill="url(#b1Grad)"/>
+    <ellipse cx="102" cy="202" rx="17" ry="12" fill="url(#b1Grad)"/>
+    <!-- Head -->
+    <circle cx="85" cy="82" r="40" fill="url(#b1Grad)"/>
+    <!-- Ears -->
+    <circle cx="55" cy="52" r="14" fill="url(#b1Grad)"/>
+    <ellipse cx="55" cy="52" rx="8" ry="9" fill="#f0c4b0" opacity="0.85"/>
+    <circle cx="115" cy="52" r="14" fill="url(#b1Grad)"/>
+    <ellipse cx="115" cy="52" rx="8" ry="9" fill="#f0c4b0" opacity="0.85"/>
+    <!-- Muzzle -->
+    <ellipse cx="85" cy="92" rx="18" ry="15" fill="url(#belly1)"/>
+    <!-- Eyes (happy squint) -->
+    <path d="M71 76 Q76 71 81 76" fill="none" stroke="#3a1f0d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M89 76 Q94 71 99 76" fill="none" stroke="#3a1f0d" stroke-width="3" stroke-linecap="round"/>
+    <!-- Nose -->
+    <ellipse cx="85" cy="89" rx="5.5" ry="4" fill="#5a2d10"/>
+    <!-- Smile -->
+    <path d="M76 96 Q85 105 94 96" fill="none" stroke="#5a2d10" stroke-width="2" stroke-linecap="round"/>
+    <line x1="85" y1="96" x2="85" y2="100" stroke="#5a2d10" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="67" cy="88" rx="8" ry="5" fill="#f4a0b8" opacity="0.5"/>
+    <ellipse cx="103" cy="88" rx="8" ry="5" fill="#f4a0b8" opacity="0.5"/>
+    <!-- Pink bow -->
+    <path d="M72 118 Q64 113 61 118 Q64 124 72 121Z" fill="#f4a7b9"/>
+    <path d="M88 118 Q96 113 99 118 Q96 124 88 121Z" fill="#f4a7b9"/>
+    <ellipse cx="80" cy="119" rx="10" ry="6" fill="#e8799a"/>
+    <ellipse cx="80" cy="119" rx="5.5" ry="3.5" fill="#f4a7b9"/>
+
+    <!-- ===== BEAR 2 (RIGHT - PURPLE) ===== -->
+    <!-- Body -->
+    <ellipse cx="215" cy="162" rx="44" ry="50" fill="url(#b2Grad)"/>
+    <ellipse cx="215" cy="168" rx="25" ry="28" fill="url(#belly2)" opacity="0.95"/>
+    <!-- Right arm (hugging) -->
+    <path d="M175 140 Q148 128 135 148" fill="none" stroke="#c89cd8" stroke-width="24" stroke-linecap="round"/>
+    <!-- Legs -->
+    <ellipse cx="198" cy="202" rx="17" ry="12" fill="url(#b2Grad)"/>
+    <ellipse cx="232" cy="202" rx="17" ry="12" fill="url(#b2Grad)"/>
+    <!-- Head -->
+    <circle cx="215" cy="82" r="40" fill="url(#b2Grad)"/>
+    <!-- Ears -->
+    <circle cx="185" cy="52" r="14" fill="url(#b2Grad)"/>
+    <ellipse cx="185" cy="52" rx="8" ry="9" fill="#e8c8f0" opacity="0.85"/>
+    <circle cx="245" cy="52" r="14" fill="url(#b2Grad)"/>
+    <ellipse cx="245" cy="52" rx="8" ry="9" fill="#e8c8f0" opacity="0.85"/>
+    <!-- Muzzle -->
+    <ellipse cx="215" cy="92" rx="18" ry="15" fill="url(#belly2)"/>
+    <!-- Eyes (happy squint) -->
+    <path d="M201 76 Q206 71 211 76" fill="none" stroke="#3a1f0d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M219 76 Q224 71 229 76" fill="none" stroke="#3a1f0d" stroke-width="3" stroke-linecap="round"/>
+    <!-- Nose -->
+    <ellipse cx="215" cy="89" rx="5.5" ry="4" fill="#5a2d10"/>
+    <!-- Smile -->
+    <path d="M206 96 Q215 105 224 96" fill="none" stroke="#5a2d10" stroke-width="2" stroke-linecap="round"/>
+    <line x1="215" y1="96" x2="215" y2="100" stroke="#5a2d10" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Blush -->
+    <ellipse cx="197" cy="88" rx="8" ry="5" fill="#f4a0b8" opacity="0.5"/>
+    <ellipse cx="233" cy="88" rx="8" ry="5" fill="#f4a0b8" opacity="0.5"/>
+    <!-- Purple bow -->
+    <path d="M202 118 Q194 113 191 118 Q194 124 202 121Z" fill="#dda0e8"/>
+    <path d="M218 118 Q226 113 229 118 Q226 124 218 121Z" fill="#dda0e8"/>
+    <ellipse cx="210" cy="119" rx="10" ry="6" fill="#c070d0"/>
+    <ellipse cx="210" cy="119" rx="5.5" ry="3.5" fill="#dda0e8"/>
+
+    <!-- Hearts between them -->
+    <text x="150" y="68" font-size="26" text-anchor="middle">💕</text>
+    <text x="152" y="48" font-size="16" text-anchor="middle">❤️</text>
+    <text x="148" y="90" font-size="14" text-anchor="middle">✨</text>
+  </svg>
+
+  <p class="happy-msg">
+    kent 3aref bli katbghini<br/>
+    a zwina dyali l7biba dyali<br/>
+    ajmal we7da flkawn<br/>
+    <span class="highlight">kanmuuut 3lik ana 🌹</span>
+  </p>
+
+  <div class="sig-overlay" style="font-size:19px; margin-bottom:0;">✦ med amine and razan ✦</div>
+
+  <button class="restart-btn" onclick="restart()">↺ mn lbdaya</button>
+
+</div><!-- #happy-overlay -->
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+/* ============================================
+   MED AMINE AND RAZAN — Wach Katbghini
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bear-tan: #d4a574;
+  --bear-light: #e8c99a;
+  --bear-shadow: #b8865a;
+  --bear-dark: #8b5e3c;
+  --bear-cream: #f5e6d0;
+  --bow-pink: #f4a7b9;
+  --bow-deep: #e8799a;
+  --bg-main: #f7f0e8;
+  --bg-card: #fffaf5;
+  --pink-soft: #fce4ec;
+  --pink-mid: #f48fb1;
+  --pink-deep: #e91e8c;
+  --text-dark: #4a2c2a;
+  --text-mid: #8b5e3c;
+  --shadow-soft: rgba(180, 120, 80, 0.18);
+  --shadow-pink: rgba(233, 30, 140, 0.25);
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-main);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(244,167,185,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(212,165,116,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 0%, transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ---- Main Container ---- */
+#app {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 40px;
+  position: relative;
+}
+
+/* ---- Signature ---- */
+.signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--bear-shadow);
+  text-align: center;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+  position: relative;
+  animation: fadeSlideDown 1s ease both;
+}
+
+.signature::before,
+.signature::after {
+  content: '✦';
+  font-size: 14px;
+  color: var(--bow-pink);
+  margin: 0 10px;
+  vertical-align: middle;
+}
+
+/* ---- Bear Stage ---- */
+.bear-stage {
+  position: relative;
+  width: 220px;
+  height: 240px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fadeSlideUp 1s ease 0.3s both;
+}
+
+/* ---- Speech Bubble ---- */
+.speech-bubble {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  background: white;
+  border: 2.5px solid var(--bow-deep);
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  color: var(--pink-deep);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.35s, transform 0.35s;
+  z-index: 20;
+  box-shadow: 0 4px 16px var(--shadow-pink);
+  pointer-events: none;
+}
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--bow-deep);
+}
+.speech-bubble.visible {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ---- Bear SVG ---- */
+.bear-svg {
+  width: 190px;
+  height: 215px;
+  display: block;
+  filter: drop-shadow(0 12px 24px var(--shadow-soft));
+  transform-origin: bottom center;
+}
+
+/* ---- Bear Animations ---- */
+.bear-svg.idle {
+  animation: idle-breathe 3.5s ease-in-out infinite;
+}
+.bear-svg.angry {
+  animation: angry-rage 0.55s ease forwards;
+}
+.bear-svg.happy {
+  animation: happy-jump 0.9s ease forwards;
+}
+
+@keyframes idle-breathe {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50% { transform: scaleY(1.025) translateY(-5px); }
+}
+@keyframes angry-rage {
+  0%, 100% { transform: rotate(0deg) translateX(0); }
+  15% { transform: rotate(-5deg) translateX(-10px) scale(1.04); }
+  30% { transform: rotate(5deg) translateX(10px) scale(1.06); }
+  45% { transform: rotate(-4deg) translateX(-8px) scale(1.05); }
+  60% { transform: rotate(4deg) translateX(8px) scale(1.04); }
+  75% { transform: rotate(-2deg) translateX(-4px); }
+  90% { transform: rotate(2deg) translateX(2px); }
+}
+@keyframes happy-jump {
+  0% { transform: scale(1) translateY(0) rotate(0); }
+  25% { transform: scale(1.12) translateY(-20px) rotate(-5deg); }
+  50% { transform: scale(1.08) translateY(-12px) rotate(4deg); }
+  70% { transform: scale(1.05) translateY(-6px) rotate(-2deg); }
+  85% { transform: scale(1.02) translateY(-2px) rotate(1deg); }
+  100% { transform: scale(1) translateY(0) rotate(0); }
+}
+
+/* ---- Question Text ---- */
+.question-text {
+  font-family: 'Nunito', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-dark);
+  text-align: center;
+  margin: 18px 0 28px;
+  letter-spacing: 0.5px;
+  animation: fadeSlideUp 1s ease 0.6s both;
+}
+
+/* ---- Buttons Row ---- */
+.buttons-row {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: wrap;
+  min-height: 80px;
+  animation: fadeSlideUp 1s ease 0.8s both;
+}
+
+/* ---- AH Button ---- */
+.btn-ah {
+  background: linear-gradient(135deg, var(--bow-pink) 0%, var(--pink-deep) 100%);
+  color: white;
+  border: none;
+  border-radius: 60px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 24px var(--shadow-pink), 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s, padding 0.5s cubic-bezier(0.34,1.56,0.64,1), font-size 0.5s;
+  padding: 16px 44px;
+  letter-spacing: 1px;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn-ah::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  opacity: 0;
+  transition: opacity 0.2s;
+  border-radius: inherit;
+}
+.btn-ah:hover::before { opacity: 1; }
+.btn-ah:hover { transform: scale(1.06) translateY(-2px); }
+.btn-ah:active { transform: scale(0.96); }
+
+/* ---- LA Button ---- */
+.btn-la {
+  background: rgba(255,255,255,0.85);
+  color: #aaa;
+  border: 2px solid #e0d5cc;
+  border-radius: 60px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 12px 32px;
+  transition: transform 0.2s, opacity 0.4s, color 0.3s, border-color 0.3s, font-size 0.4s;
+  outline: none;
+  backdrop-filter: blur(4px);
+}
+.btn-la:hover { transform: scale(1.04); border-color: #ccc; color: #888; }
+.btn-la:active { transform: scale(0.95); }
+
+/* ---- Happy Overlay ---- */
+#happy-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(160deg, #fff8f0 0%, #fce4ec 50%, #fff0e8 100%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 32px 20px;
+  overflow: hidden;
+}
+#happy-overlay.show {
+  display: flex;
+  animation: overlayIn 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- Two Bears Hugging SVG ---- */
+.hug-bears {
+  width: 300px;
+  height: 230px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 16px 32px rgba(180,100,100,0.15));
+  animation: happyBounce 1.2s ease both;
+}
+
+@keyframes happyBounce {
+  0% { transform: scale(0.7) translateY(40px); opacity: 0; }
+  60% { transform: scale(1.08) translateY(-8px); opacity: 1; }
+  80% { transform: scale(0.97) translateY(3px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* ---- Happy Message ---- */
+.happy-msg {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+  line-height: 1.75;
+  max-width: 360px;
+  margin-bottom: 20px;
+  animation: fadeSlideUp 0.8s ease 0.4s both;
+}
+.happy-msg .highlight {
+  font-size: 19px;
+  color: var(--pink-deep);
+  display: block;
+  margin-top: 6px;
+}
+
+/* ---- Hearts Container ---- */
+.hearts-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 190;
+}
+.heart {
+  position: absolute;
+  animation: floatHeart linear infinite;
+  opacity: 0;
+  user-select: none;
+}
+@keyframes floatHeart {
+  0% { transform: translateY(110vh) rotate(-15deg) scale(0.6); opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 0.9; }
+  100% { transform: translateY(-80px) rotate(15deg) scale(1.3); opacity: 0; }
+}
+
+/* ---- Sig in overlay ---- */
+.sig-overlay {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--bear-shadow);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  animation: fadeSlideUp 0.8s ease 0.2s both;
+}
+.sig-overlay::before,
+.sig-overlay::after {
+  content: '✦';
+  font-size: 12px;
+  color: var(--bow-pink);
+  margin: 0 8px;
+  vertical-align: middle;
+}
+
+/* ---- Restart Button ---- */
+.restart-btn {
+  background: white;
+  border: 2.5px solid var(--bow-deep);
+  color: var(--pink-deep);
+  border-radius: 60px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 11px 34px;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: transform 0.25s, background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px var(--shadow-pink);
+  outline: none;
+  animation: fadeSlideUp 0.8s ease 0.6s both;
+}
+.restart-btn:hover {
+  background: var(--pink-soft);
+  transform: scale(1.06) translateY(-2px);
+  box-shadow: 0 8px 24px var(--shadow-pink);
+}
+.restart-btn:active { transform: scale(0.96); }
+
+/* ---- Shared Keyframes ---- */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Background Petals ---- */
+.petal {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50% 0 50% 0;
+  opacity: 0.18;
+  animation: petalFall linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes petalFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.18; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}

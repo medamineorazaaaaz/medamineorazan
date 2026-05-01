@@ -1,0 +1,20 @@
+{
+  "signature": "med amine and razan",
+  "question": "Wach katbghini?",
+  "buttons": {
+    "yes": "ah",
+    "no": "la"
+  },
+  "angryMessages": [
+    "sure?",
+    "suure??",
+    "suuure???",
+    "suuuure????",
+    "suuuuure?????",
+    "suuuuuure??????",
+    "suuuuuuure???????",
+    "suuuuuuuure????????"
+  ],
+  "happyMessage": "kent 3aref bli katbghini a zwina dyali l7biba dyali ajmal we7da flkawn kanmuuut 3lik ana",
+  "hearts": ["❤️", "💕", "💖", "💗", "💓", "💝", "🌹", "✨", "💫", "🌸", "💞", "🥰"]
+}
